@@ -1,0 +1,25 @@
+{
+  "database": "guvi_profiles",
+  "collection": "user_profiles",
+  "indexes": [
+    {
+      "key": {
+        "user_id": 1
+      },
+      "unique": true,
+      "name": "user_profiles_user_id_unique"
+    }
+  ],
+  "sample_document": {
+    "user_id": 1,
+    "full_name": "Suman Panigrahi",
+    "age": 24,
+    "date_of_birth": "2002-06-14",
+    "contact_number": "9876543210",
+    "address": "Bhubaneswar, Odisha, India",
+    "bio": "Full Stack PHP Developer focused on clean architecture, secure authentication, and responsive web applications.",
+    "profile_photo_url": "https://sumanpanigrahi.vercel.app/profile.jpg",
+    "created_at": "2026-06-29T10:00:00+05:30",
+    "updated_at": "2026-06-29T10:00:00+05:30"
+  }
+}

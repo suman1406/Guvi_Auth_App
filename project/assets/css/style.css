@@ -1,0 +1,107 @@
+:root {
+    --app-background: #f4f7fb;
+    --app-surface: #ffffff;
+    --app-border: #d9e2ef;
+    --app-text: #172033;
+    --app-muted: #65758b;
+    --app-primary: #175cd3;
+    --app-primary-dark: #0b4bb3;
+}
+
+body {
+    color: var(--app-text);
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.app-body,
+.dashboard-body {
+    background:
+        radial-gradient(circle at top left, rgba(23, 92, 211, 0.08), transparent 32rem),
+        var(--app-background);
+}
+
+.welcome-panel,
+.auth-card,
+.profile-card,
+.card {
+    border-radius: 0.75rem;
+}
+
+.welcome-panel {
+    background: var(--app-surface);
+    border: 1px solid var(--app-border);
+    box-shadow: 0 1rem 3rem rgba(15, 23, 42, 0.08);
+    padding: clamp(2rem, 6vw, 4rem);
+}
+
+.form-control {
+    border-color: var(--app-border);
+    border-radius: 0.625rem;
+    min-height: 2.75rem;
+}
+
+.form-control:focus {
+    border-color: var(--app-primary);
+    box-shadow: 0 0 0 0.2rem rgba(23, 92, 211, 0.12);
+}
+
+.btn {
+    border-radius: 0.625rem;
+    font-weight: 600;
+}
+
+.btn-primary {
+    background-color: var(--app-primary);
+    border-color: var(--app-primary);
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+    background-color: var(--app-primary-dark);
+    border-color: var(--app-primary-dark);
+}
+
+.navbar {
+    box-shadow: 0 0.25rem 1rem rgba(15, 23, 42, 0.04);
+}
+
+.profile-photo {
+    align-items: center;
+    background: linear-gradient(135deg, #e6efff, #eef8f2);
+    border: 1px solid var(--app-border);
+    border-radius: 50%;
+    display: flex;
+    height: 7rem;
+    justify-content: center;
+    overflow: hidden;
+    width: 7rem;
+}
+
+.profile-photo img {
+    height: 100%;
+    object-fit: cover;
+    width: 100%;
+}
+
+.profile-photo span {
+    color: var(--app-primary);
+    font-size: 2rem;
+}
+
+.alert {
+    border-radius: 0.625rem;
+}
+
+textarea.form-control {
+    min-height: 7rem;
+}
+
+@media (max-width: 575.98px) {
+    .card-body {
+        padding: 1.5rem !important;
+    }
+
+    .btn-lg {
+        font-size: 1rem;
+    }
+}
