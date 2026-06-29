@@ -4,13 +4,10 @@ $(function () {
     const $saveButton = $('#profileButton');
     const $logoutButton = $('#logoutButton');
     const $loading = $('#profileLoading');
+    const $developerBadge = $('#developerBadge');
 
     const sessionToken = localStorage.getItem('session_token');
-
-    if (!sessionToken) {
-        window.location.href = 'login.html';
-        return;
-    }
+    let hasLoadedRealData = false;
 
     function showAlert(type, message) {
         $alert
@@ -53,6 +50,10 @@ $(function () {
         $('#profileDisplayName').text(fullName);
         $('#profileInitials').text(initials || 'SP');
 
+        // Show developer badge only when no real user data exists
+        const isUsingDefaults = !profile.full_name || profile.full_name.trim() === '';
+        $developerBadge.toggleClass('d-none', !isUsingDefaults);
+
         if (profile.profile_photo_url) {
             $('#profilePreview').attr('src', profile.profile_photo_url).removeClass('d-none');
             $('#profileInitials').addClass('d-none');
@@ -70,6 +71,10 @@ $(function () {
         $('#address').val(profile.address || '');
         $('#bio').val(profile.bio || '');
         $('#profilePhotoUrl').val(profile.profile_photo_url || '');
+        
+        // Track if we loaded real data
+        hasLoadedRealData = !!(profile.full_name && profile.full_name.trim());
+        
         updateProfilePreview(profile);
     }
 
@@ -169,6 +174,8 @@ $(function () {
             .done(function (response) {
                 if (response.success) {
                     showAlert('success', response.message);
+                    hasLoadedRealData = true;
+                    $developerBadge.addClass('d-none');
                     updateProfilePreview(profilePayload);
                     return;
                 }

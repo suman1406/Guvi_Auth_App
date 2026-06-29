@@ -5,3 +5,4 @@ project/.env
 Thumbs.db
 vendor/
 node_modules/
+./local/*
