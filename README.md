@@ -1,8 +1,8 @@
 # GUVI Internship - Full Stack Authentication System
 
 **Developer:** Suman Panigrahi  
-**GitHub:** [suman1406](https://github.com/suman1406)  
-**Portfolio:** [sumanpanigrahi.vercel.app](https://sumanpanigrahi.vercel.app)
+**GitHub:** suman1406  
+**Portfolio:** sumanpanigrahi.vercel.app
 
 ---
 
@@ -10,7 +10,7 @@
 
 A complete authentication and profile management system built for the GUVI internship evaluation. The application implements a secure Register → Login → Profile flow with proper separation of concerns across frontend and backend, utilizing multiple database technologies.
 
-**Live Deployment:** http://51.21.246.251/guvi-auth/index.html
+**Live Deployment:** Deployed on AWS EC2 (IP redacted for security)
 
 ---
 
@@ -451,12 +451,12 @@ Compress-Archive -Path .\project, .\deploy -DestinationPath guvi-auth-deploy.zip
 
 2. **Upload to EC2:**
 ```bash
-scp -i key.pem guvi-auth-deploy.zip ubuntu@51.21.246.251:/tmp/
+scp -i key.pem guvi-auth-deploy.zip ubuntu@<EC2_IP>:/tmp/
 ```
 
 3. **SSH and execute installer:**
 ```bash
-ssh -i key.pem ubuntu@51.21.246.251 "unzip -o /tmp/guvi-auth-deploy.zip -d /tmp/guvi && \
+ssh -i key.pem ubuntu@<EC2_IP> "unzip -o /tmp/guvi-auth-deploy.zip -d /tmp/guvi && \
   chmod +x /tmp/guvi/deploy/aws/install-on-ubuntu.sh && \
   sudo APP_SOURCE_DIR=/tmp/guvi/project /tmp/guvi/deploy/aws/install-on-ubuntu.sh"
 ```
@@ -482,7 +482,7 @@ systemctl status apache2 mysql redis-server mongod
 php -m | grep -E 'pdo_mysql|redis|mongodb'
 
 # Test application
-curl http://51.21.246.251/guvi-auth/index.html
+curl http://<EC2_IP>/guvi-auth/index.html
 ```
 
 ---
@@ -624,11 +624,10 @@ curl http://51.21.246.251/guvi-auth/index.html
 ## Support & Contact
 
 **Developer:** Suman Panigrahi  
-**GitHub:** [suman1406](https://github.com/suman1406)  
-**Portfolio:** [sumanpanigrahi.vercel.app](https://sumanpanigrahi.vercel.app)  
-**Email:** (contact via portfolio)
+**GitHub:** suman1406  
+**Portfolio:** sumanpanigrahi.vercel.app
 
-For issues, create a GitHub issue or contact the developer.
+For issues, refer to project documentation.
 
 ---
 
