@@ -639,9 +639,3 @@ This project is built for GUVI internship evaluation. All rights reserved.
 
 **Last Updated:** June 29, 2026  
 **Status:** Production Ready ✅
-
-## Engineering summary
-
-The evaluation project separates authentication records (MySQL), profile records (MongoDB), and expiring sessions (Redis). It uses PHP/PDO prepared statements and password hashing, jQuery JSON requests, and a responsive Bootstrap interface.
-
-For a local run, start from [project/.env.example](project/.env.example), [project/README.md](project/README.md), and the [deployment guide](DEPLOYMENT_AWS.md). Use a dedicated test database and synthetic profile records. Historic demo deployment details do not imply current service availability. Browser-local token storage and CORS/session handling require review before using the app with real user data.
